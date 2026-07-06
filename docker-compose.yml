@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  research-bot:
+    build: .
+    container_name: research-bot
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - bot_data:/app/data
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=sqlite:////app/data/storage.db
+
+volumes:
+  bot_data:
